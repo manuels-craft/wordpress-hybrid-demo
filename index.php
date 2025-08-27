@@ -1,27 +1,16 @@
 <?php
-// index.php
-
-// Include shared parts
 include './components/header.php';
+include './components/Content.php';
 include './lib/wp-api.php';
 
-// Get the page slug from the query string (?page=about)
-// Default to "home"
 $page = $_GET['page'] ?? 'home';
 
-// Fetch content from WordPress
-$wpContent = getWpPage($page);
-
-if ($wpContent) {
-    ?>
-    <main class="wrap">
-      <h1><?= htmlspecialchars($wpContent['title']) ?></h1>
-      <div><?= $wpContent['html'] ?></div>
-    </main>
-    <?php
+if ($page === 'blog' || $page === 'posts') {
+    $posts = getWpPosts(10);
+    renderPostsList($posts);
 } else {
-    include './pages/404.php';
+    $content = getWpPage($page) ?? getWpPost($page);
+    renderContent($content);
 }
 
-// Footer always last
 include './components/footer.php';
